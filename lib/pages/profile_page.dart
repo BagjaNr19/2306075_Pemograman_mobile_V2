@@ -46,46 +46,58 @@ class _ProfilePageState extends State<ProfilePage> {
     return Scaffold(
       appBar: AppBar(title: const Text('Profil Koordinator')),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(16.0),
+        padding: const EdgeInsets.all(20.0),
         child: Form(
           key: _formKey,
           child: Column(
             children: [
-              const CircleAvatar(radius: 50, child: Icon(Icons.person, size: 50)),
-              const SizedBox(height: 20),
+              Container(
+                padding: const EdgeInsets.all(4),
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.orange,
+                ),
+                child: const CircleAvatar(radius: 50, backgroundColor: Color(0xFF1E1E1E), child: Icon(Icons.person, size: 50, color: Colors.orange)),
+              ),
+              const SizedBox(height: 30),
               TextFormField(
                 controller: _nameController,
-                decoration: const InputDecoration(labelText: 'Nama Lengkap', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: 'Nama Lengkap', border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)), filled: true, fillColor: const Color(0xFF1E1E1E)),
                 validator: (value) => value!.isEmpty ? 'Nama tidak boleh kosong' : null,
               ),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _emailController,
-                decoration: const InputDecoration(labelText: 'Email', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: 'Email', border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)), filled: true, fillColor: const Color(0xFF1E1E1E)),
                 validator: (value) => value!.isEmpty ? 'Email tidak boleh kosong' : null,
               ),
               const SizedBox(height: 16),
               TextFormField(
                 controller: _phoneController,
                 keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(labelText: 'Nomor HP', border: OutlineInputBorder()),
+                decoration: InputDecoration(labelText: 'Nomor HP', border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)), filled: true, fillColor: const Color(0xFF1E1E1E)),
                 validator: (value) => value!.isEmpty ? 'Nomor HP tidak boleh kosong' : null,
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 30),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
-                  ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.green),
-                    onPressed: _saveProfile,
-                    icon: const Icon(Icons.save),
-                    label: const Text('Simpan'),
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(backgroundColor: Colors.green, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+                      onPressed: _saveProfile,
+                      icon: const Icon(Icons.save, color: Colors.white),
+                      label: const Text('Simpan', style: TextStyle(color: Colors.white)),
+                    ),
                   ),
-                  ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent),
-                    onPressed: _logout,
-                    icon: const Icon(Icons.logout),
-                    label: const Text('Logout'),
+                  const SizedBox(width: 15),
+                  Expanded(
+                    child: ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(backgroundColor: Colors.redAccent, padding: const EdgeInsets.symmetric(vertical: 15), shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))),
+                      onPressed: _logout,
+                      icon: const Icon(Icons.logout, color: Colors.white),
+                      label: const Text('Logout', style: TextStyle(color: Colors.white)),
+                    ),
                   ),
                 ],
               )

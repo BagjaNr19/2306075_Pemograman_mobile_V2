@@ -29,16 +29,27 @@ class _LoginPageState extends State<LoginPage> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.motorcycle, size: 80, color: Colors.orangeAccent),
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.orangeAccent.withOpacity(0.1),
+                  ),
+                  child: const Icon(Icons.motorcycle, size: 80, color: Colors.orangeAccent),
+                ),
                 const SizedBox(height: 16),
-                const Text('RideRoster', style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
+                const Text('RideRoster', style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold, letterSpacing: 1.2)),
+                const SizedBox(height: 8),
+                const Text('Touring Management App', style: TextStyle(color: Colors.grey)),
                 const SizedBox(height: 40),
                 TextFormField(
                   controller: _emailController,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: 'Email',
-                    border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.email),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
+                    prefixIcon: const Icon(Icons.email),
+                    filled: true,
+                    fillColor: const Color(0xFF1E1E1E),
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) return 'Email tidak boleh kosong';
@@ -50,10 +61,12 @@ class _LoginPageState extends State<LoginPage> {
                 TextFormField(
                   controller: _passwordController,
                   obscureText: true,
-                  decoration: const InputDecoration(
+                  decoration: InputDecoration(
                     labelText: 'Password',
-                    border: OutlineInputBorder(),
-                    prefixIcon: Icon(Icons.lock),
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(15)),
+                    prefixIcon: const Icon(Icons.lock),
+                    filled: true,
+                    fillColor: const Color(0xFF1E1E1E),
                   ),
                   validator: (value) {
                     if (value == null || value.isEmpty) return 'Password tidak boleh kosong';
@@ -61,17 +74,20 @@ class _LoginPageState extends State<LoginPage> {
                     return null;
                   },
                 ),
-                const SizedBox(height: 24),
+                const SizedBox(height: 30),
                 SizedBox(
                   width: double.infinity,
-                  height: 50,
+                  height: 55,
                   child: ElevatedButton(
-                    style: ElevatedButton.styleFrom(backgroundColor: Colors.orangeAccent),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: Colors.orangeAccent,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
+                      elevation: 5,
+                    ),
                     onPressed: _login,
-                    child: const Text('LOGIN', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold)),
+                    child: const Text('MASUK', style: TextStyle(color: Colors.black, fontWeight: FontWeight.bold, fontSize: 16)),
                   ),
                 ),
-                //
               ],
             ),
           ),

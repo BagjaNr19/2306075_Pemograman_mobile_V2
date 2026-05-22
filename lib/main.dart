@@ -2,6 +2,11 @@ import 'package:flutter/material.dart';
 import 'pages/login_page.dart';
 import 'pages/home_page.dart';
 import 'pages/profile_page.dart';
+import 'pages/posts_page.dart';
+import 'pages/comments_page.dart';
+import 'pages/albums_page.dart';
+import 'pages/photos_page.dart';
+import 'pages/todos_page.dart';
 
 void main() {
   runApp(const RideRosterApp());
@@ -29,9 +34,12 @@ class RideRosterApp extends StatelessWidget {
         '/': (context) => const LoginPage(),
         '/home': (context) => const HomePage(),
         '/profile': (context) => const ProfilePage(),
-        
-        // 📌 [AREA TAMBAHAN KODE NANTI: RUTE BARU]
+        '/posts': (context) => const PostsPage(),
+        '/comments': (context) => const CommentsPage(),
+        '/albums': (context) => const AlbumsPage(),
+        '/photos': (context) => const PhotosPage(),
+        '/todos': (context) => const TodosPage(),
       },
     );
   }
-}
+}

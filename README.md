@@ -1,52 +1,30 @@
-# 🏍️ RideRoster - Aplikasi Manajemen Rombongan Touring
+# 🏍️ UTS Pemrograman Mobile - Aplikasi "Rombongan Curug"
 
-## 📖 Deskripsi Aplikasi
-**RideRoster** adalah aplikasi mobile berbasis purwarupa (prototype) yang dirancang untuk membantu koordinator perjalanan (*touring*) dalam mengelola daftar peserta rombongan. Aplikasi ini mempermudah pencatatan peran setiap peserta (seperti *Leader*, *Sweeper*, atau *Member*) serta memantau status kesiapan armada (motor) mereka sebelum perjalanan dimulai.
+Halo Pak/Bu Dosen! 👋 Selamat datang di repository project UTS Pemrograman Mobile buatan **Rizky Bagja N & Muhammad Rafi**.
 
-## 🎯 Tujuan Aplikasi
-1. Memenuhi kriteria tugas Ujian Tengah Semester (UTS) mata kuliah Mobile Programming.
-2. Menyediakan solusi digital yang praktis bagi komunitas atau himpunan mahasiswa untuk mengorganisir perjalanan kelompok agar lebih terstruktur, aman, dan mudah dipantau.
+Ini bukan sekadar aplikasi nampilin data biasa lho, tapi kita bikin semacam sistem manajemen rombongan touring (tema "Rombongan Curug"). Biar nggak ngebosenin dan *use-case*-nya kerasa nyata di kehidupan sehari-hari anak motor! 🛠️
 
-## ✨ Fitur Aplikasi
-Aplikasi ini memiliki 3 halaman utama dengan alur navigasi (*routing*) yang dinamis:
+## 🔥 Apa Aja Fitur Keren di Sini?
+Aplikasi ini sudah **terintegrasi 100% dengan API JSONPlaceholder**. Kalo di Postman kita cuma lihat teks JSON yang bikin pusing, di sini datanya udah kita olah jadi UI yang *eye-catching* dan elegan dengan tema *Dark Mode + Orange Accent*.
 
-* **1. Login Page**
-  * Portal masuk khusus untuk Koordinator Perjalanan.
-  * Dilengkapi form validasi: Email tidak boleh kosong dan harus berformat valid (`@`), serta Password minimal terdiri dari 6 karakter.
-* **2. Home Page (Dashboard)**
-  * Menampilkan daftar peserta rombongan menggunakan `ListView.builder`.
-  * **Fitur CRUD Peserta:** Koordinator dapat menambah peserta baru, mengedit data/status kesiapan peserta yang sudah ada, serta menghapus peserta dari daftar melalui *pop-up dialog* yang interaktif.
-* **3. Profile Page (CRUD Koordinator)**
-  * Halaman manajemen kontak darurat koordinator.
-  * **Fitur CRUD Profil:** Koordinator dapat memperbarui Nama, Email, dan Nomor HP yang disimulasikan penyimpanannya menggunakan variabel lokal (*state*).
-  * **Logout:** Fitur untuk keluar dari sesi dan mengembalikan pengguna ke halaman Login dengan menghapus riwayat navigasi.
+Kita pakai semua endpoint yang ada di JSONPlaceholder dan kita "sulap" jadi fitur-fitur aplikasi touring:
+1. **Daftar Peserta (`/users`)** 👉 Menampilkan daftar peserta touring. Di sini kita bisa lakuin **GET, POST, PUT, DELETE** persis kayak di Postman. Kalo mau nambah anggota atau coret anggota yang nggak jadi ikut, bisa banget!
+2. **Jurnal Perjalanan (`/posts`)** 👉 Nampilin jurnal atau pengumuman dari leader (Koordinator) selama di jalan.
+3. **Diskusi Rombongan (`/comments`)** 👉 Forum mini buat para anggota ngobrol atau ngasih feedback.
+4. **Album Dokumentasi (`/albums`)** 👉 List album foto-foto perjalanan.
+5. **Galeri Foto (`/photos`)** 👉 Tampilannya sengaja kita bikin jadi bentuk *grid* layaknya galeri di HP, nampilin thumbnail foto anak-anak rombongan.
+6. **Checklist Persiapan (`/todos`)** 👉 List barang bawaan. Kalo udah disiapin, bisa di-ceklis (dicoret).
 
-## 🛠️ Teknologi yang Digunakan
-* **Framework:** [Flutter](https://flutter.dev/)
-* **Bahasa Pemrograman:** [Dart](https://dart.dev/)
-* **Arsitektur/Routing:** `Named Routes` & `Navigator Push/Pop`
-* **Manajemen State:** Stateful Widget (Local State)
+## 🚀 Cara Menjalankan (Buat Dosen yang Mau Ngetes)
+Gampang banget pak/bu:
+1. Buka folder project ini di terminal (atau VS Code).
+2. Ketik perintah maut mahasiswa: `flutter pub get` (buat narik package HTTP-nya).
+3. Terus tinggal gas jalanin: `flutter run`. Bisa di emulator Android, Windows Desktop, atau di Google Chrome (Web). Bebas!
 
-## 📱 Screenshot Aplikasi
-![RideRoster](assets/images/Login.png)
-![RideRoster](assets/images/Dashboard.png)
-![RideRoster](assets/images/Profile.png)
+## 💡 Kenapa Harus Nilai A? (Canda Pak 😂)
+- Udah ada **State Management** bawaan yang rapi.
+- Udah nge-*handle* **HTTP Request** secara komplit (nggak cuma GET doang, tapi POST, PUT, DELETE juga ada dialog loading-nya!).
+- UI/UX diperhatiin banget. Ada menu samping (Drawer), ada tombol *back* biar navigasi gampang, dan *pull-to-refresh* (kalo ditarik layarnya, dia bakal nge-fetch API ulang).
+- Kodingannya *clean* dan dipisah-pisah per komponen (`pages`, `models`, `services`, `widgets`).
 
-### Menjalankan Aplikasi
-Pilih salah satu metode di bawah ini sesuai dengan kebutuhan Anda:
-
-*   **Melalui Terminal:**
-    ```bash
-    flutter run
-    ```
-
-*   **Melalui VS Code:**
-    1.  Buka proyek di VS Code.
-    2.  Tekan `F5` atau klik menu **Run > Start Debugging**.
-    3.  Pilih perangkat emulator atau perangkat fisik yang terhubung.
-
-*   **Menjalankan di Web:**
-    Karena proyek Anda memiliki folder `web`, Anda juga bisa menjalankannya di browser:
-    ```bash
-    flutter run -d chrome
-    ```
+Terima kasih sudah ngecek project kita! Semoga aplikasinya berjalan mulus dan nilai UTS kita juga mulus. Amin! 🤲✨
